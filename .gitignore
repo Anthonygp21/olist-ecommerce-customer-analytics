@@ -1,0 +1,16 @@
+# Datos (se descargan con scripts/01_descargar_datos.py)
+data/raw/*.zip
+data/raw/*.csv
+data/processed/*.csv
+data/olist.db
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+# Credenciales
+kaggle.json
+# SO
+Thumbs.db
+.DS_Store
