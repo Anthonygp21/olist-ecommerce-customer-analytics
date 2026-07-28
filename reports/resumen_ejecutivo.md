@@ -1,106 +1,106 @@
-# Resumen Ejecutivo — El costo oculto de los retrasos de entrega
+# Executive Summary — The Hidden Cost of Delivery Delays
 
-**Empresa analizada:** Olist, marketplace de e-commerce de Brasil.
-**Datos:** 96.470 pedidos entregados entre septiembre 2016 y octubre 2018.
-**Fuente:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · Licencia CC BY-NC-SA 4.0.
+**Company analyzed:** Olist, Brazilian e-commerce marketplace.
+**Data:** 96,470 orders delivered between September 2016 and October 2018.
+**Source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) · License CC BY-NC-SA 4.0.
 
-## El problema
+## The problem
 
-Olist depende de las reseñas de sus clientes para sostener su reputación como marketplace. El
-**6,6% de los pedidos se entrega después de la fecha prometida**. Este análisis cuantifica el
-daño que ese retraso provoca, identifica dónde se origina y estima el dinero asociado.
+Olist relies on customer reviews to sustain its reputation as a marketplace. **6.6% of orders
+are delivered after the promised date**. This analysis quantifies the damage that delay causes,
+identifies where it originates, and estimates the money involved.
 
-## Hallazgos
+## Findings
 
-### 1. Un retraso destruye la satisfacción del cliente
+### 1. A delay destroys customer satisfaction
 
-La calificación media cae de **4,29 estrellas** en pedidos puntuales a **2,27** en pedidos
-tardíos. Las reseñas negativas (1–2 estrellas) pasan de **9,3% a 62,4%**: casi **7 veces más**.
+The average rating drops from **4.29 stars** on on-time orders to **2.27** on late orders.
+Negative reviews (1-2 stars) jump from **9.3% to 62.4%** — almost **7x more**.
 
-La relación es dosis-respuesta — cuanto mayor el retraso, peor la calificación:
+The relationship is dose-response: the longer the delay, the worse the rating:
 
-| Tramo de entrega | Calificación | Pedidos |
+| Delivery bucket | Rating | Orders |
 |---|---|---|
-| Muy anticipado | 4,32 ⭐ | 61.884 |
-| Anticipado | 4,23 ⭐ | 20.128 |
-| A tiempo | 4,04 ⭐ | 7.932 |
-| 1–5 días tarde | 2,99 ⭐ | 2.729 |
-| 6–10 días tarde | 1,77 ⭐ | 1.642 |
-| 11–30 días tarde | 1,65 ⭐ | 1.708 |
+| Very early | 4.32 ⭐ | 61,884 |
+| Early | 4.23 ⭐ | 20,128 |
+| On time | 4.04 ⭐ | 7,932 |
+| 1-5 days late | 2.99 ⭐ | 2,729 |
+| 6-10 days late | 1.77 ⭐ | 1,642 |
+| 11-30 days late | 1.65 ⭐ | 1,708 |
 
-![Impacto del retraso](figuras/01_impacto_retraso.png)
+![Delay impact](figuras/01_impacto_retraso.png)
 
-### 2. El cuello de botella es el transporte, no el pago
+### 2. The bottleneck is shipping, not payment
 
-Al descomponer el ciclo de entrega en sus tres etapas, el origen del problema queda claro:
+Breaking down the delivery cycle into its three stages makes the source of the problem clear:
 
-| Etapa | A tiempo | Con retraso | Factor |
+| Stage | On time | Delayed | Factor |
 |---|---|---|---|
-| Aprobación del pago | 0,3 días | 0,3 días | sin diferencia |
-| Despacho del vendedor | 2,1 días | 5,1 días | 2,4× |
-| **Transporte** | **7,5 días** | **27,4 días** | **3,7×** |
-| Total | 10,5 días | 33,5 días | 3,2× |
+| Payment approval | 0.3 days | 0.3 days | no difference |
+| Seller dispatch | 2.1 days | 5.1 days | 2.4x |
+| **Shipping** | **7.5 days** | **27.4 days** | **3.7x** |
+| Total | 10.5 days | 33.5 days | 3.2x |
 
-La aprobación del pago es idéntica en ambos grupos: el problema **no está en el proceso de
-compra**. El transporte explica la mayor parte del desvío.
+Payment approval is identical in both groups: the problem is **not in the purchase process**.
+Shipping accounts for most of the deviation.
 
-![Origen del retraso](figuras/03_origen_retraso.png)
+![Delay origin](figuras/03_origen_retraso.png)
 
-### 3. El problema se concentra geográficamente
+### 3. The problem is geographically concentrated
 
-Los peores estados están en el Nordeste, pero el hallazgo más accionable está en el Sudeste:
+The worst-performing states are in the Northeast, but the most actionable finding is in the
+Southeast:
 
-| Estado | Región | % tarde | Pedidos | Calificación |
+| State | Region | % late | Orders | Rating |
 |---|---|---|---|---|
-| Maranhão (MA) | Nordeste | 17,4% | 717 | 3,83 |
-| Ceará (CE) | Nordeste | 13,8% | 1.279 | 3,94 |
-| Bahía (BA) | Nordeste | 12,2% | 3.256 | 3,93 |
-| **Río de Janeiro (RJ)** | Sudeste | **12,1%** | **12.350** | 3,96 |
+| Maranhão (MA) | Northeast | 17.4% | 717 | 3.83 |
+| Ceará (CE) | Northeast | 13.8% | 1,279 | 3.94 |
+| Bahia (BA) | Northeast | 12.2% | 3,256 | 3.93 |
+| **Rio de Janeiro (RJ)** | Southeast | **12.1%** | **12,350** | 3.96 |
 
-**Río de Janeiro es la mayor oportunidad**: concentra un volumen alto de pedidos (12.350) con una
-tasa de retraso comparable a estados remotos, pese a ser un centro urbano bien conectado. El
-retraso ahí no se explica por distancia, sino por operación.
+**Rio de Janeiro is the biggest opportunity**: it concentrates a high order volume (12,350) with
+a delay rate comparable to remote states, despite being a well-connected urban hub. The delay
+there isn't explained by distance, but by operations.
 
-### 4. Hay cerca de R$ 2 millones asociados a clientes insatisfechos
+### 4. Nearly R$ 2 million is tied to dissatisfied customers
 
-| Año | Pedidos con reseña negativa | Ingreso asociado | % del ingreso |
+| Year | Orders with negative review | Associated revenue | % of revenue |
 |---|---|---|---|
-| 2017 | 5.212 | R$ 830.762 | 13,9% |
-| 2018 | 7.006 | R$ 1.128.175 | 15,6% |
+| 2017 | 5,212 | R$ 830,762 | 13.9% |
+| 2018 | 7,006 | R$ 1,128,175 | 15.6% |
 
-El peso relativo **creció** año a año, señal de que el problema se está agravando.
+The relative weight **grew** year over year, a sign the problem is worsening.
 
-### 5. La promesa de entrega es conservadora — y conviene que siga así
+### 5. The delivery promise is conservative — and it should stay that way
 
-En promedio se prometen ~23 días y se entrega en ~10,5. Esa holgura es precisamente lo que
-mantiene alta la satisfacción: los pedidos "muy anticipados" son los más numerosos y los mejor
-calificados.
+On average, ~23 days are promised and delivery happens in ~10.5. That buffer is precisely what
+keeps satisfaction high: "very early" orders are the most numerous and the best rated.
 
-## Recomendaciones
+## Recommendations
 
-1. **Auditar la operación logística en Río de Janeiro.** Alto volumen y alta tasa de retraso sin
-   causa geográfica evidente: es donde una mejora rinde más.
-2. **Renegociar o diversificar transportistas en el Nordeste** (Maranhão, Ceará, Bahía), donde se
-   concentran las peores tasas de puntualidad.
-3. **Incentivar el despacho rápido del vendedor.** El tiempo de preparación se duplica en los
-   pedidos tardíos; bonificaciones o penalizaciones por tiempo de despacho atacarían esa etapa.
-4. **No acortar la promesa de entrega.** Entregar antes de lo prometido es la situación más
-   frecuente y la mejor calificada; reducir el plazo prometido aumentaría el riesgo de retraso.
+1. **Audit the logistics operation in Rio de Janeiro.** High volume and a high delay rate with no
+   obvious geographic cause: this is where an improvement pays off the most.
+2. **Renegotiate or diversify carriers in the Northeast** (Maranhão, Ceará, Bahia), where the
+   worst on-time rates are concentrated.
+3. **Incentivize faster seller dispatch.** Preparation time doubles on late orders; bonuses or
+   penalties tied to dispatch time would target that stage directly.
+4. **Don't shorten the delivery promise.** Delivering earlier than promised is the most common
+   and best-rated outcome; reducing the promised window would increase delay risk.
 
-## Metodología y nota analítica
+## Methodology and analytical note
 
-Se unieron 6 de las 9 tablas del dataset (pedidos, clientes, ítems, pagos, reseñas, productos,
-vendedores) a nivel de pedido, restringiendo el análisis a pedidos con estado `delivered` y fecha
-de entrega registrada. Se construyeron variables derivadas: días de retraso frente a la fecha
-prometida y descomposición del ciclo en aprobación, despacho y transporte. Los datos se cargaron
-en SQLite con esquema estrella y se analizaron con SQL y Python.
+Six of the dataset's nine tables were joined (orders, customers, items, payments, reviews,
+products, sellers) at the order level, restricting the analysis to orders with `delivered`
+status and a recorded delivery date. Derived variables were built: days late versus the promised
+date, and a breakdown of the cycle into approval, dispatch, and shipping. Data was loaded into
+SQLite with a star schema and analyzed with SQL and Python.
 
-**Por qué no se hizo un análisis RFM / de retención:** solo el **3,1%** de los clientes
-(`customer_unique_id`) realiza más de una compra en el período. Con esa tasa de recompra, una
-segmentación RFM o un análisis de cohortes daría conclusiones poco fiables. Se optó por un
-análisis operativo, que es lo que los datos sí sostienen.
+**Why no RFM / retention analysis was done:** only **3.1%** of customers (`customer_unique_id`)
+make more than one purchase in the period. With that repurchase rate, an RFM segmentation or
+cohort analysis would produce unreliable conclusions. An operational analysis was chosen instead,
+since that's what the data actually supports.
 
 ---
 
-*Datos: Brazilian E-Commerce Public Dataset by Olist, licencia CC BY-NC-SA 4.0. Uso educativo y
-de portafolio.*
+*Data: Brazilian E-Commerce Public Dataset by Olist, license CC BY-NC-SA 4.0. Educational and
+portfolio use.*

@@ -1,101 +1,102 @@
-# 📦 El costo oculto de los retrasos de entrega
+# 📦 The Hidden Cost of Delivery Delays
 
-### Análisis del impacto de la logística en la satisfacción del cliente — Olist (Brasil, 2016–2018)
+### Analysis of logistics impact on customer satisfaction — Olist (Brazil, 2016-2018)
 
-> Proyecto de portafolio de **Data Analyst / BI** — análisis end-to-end sobre datos reales de
-> e-commerce con **Python, SQL, Excel y Power BI**.
+> **Data Analyst / BI** portfolio project — end-to-end analysis on real e-commerce data with
+> **Python, SQL, Excel, and Power BI**.
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![Pandas](https://img.shields.io/badge/pandas-3.0-150458)
 ![SQLite](https://img.shields.io/badge/SQLite-star--schema-003B57)
 ![Power BI](https://img.shields.io/badge/Power%20BI-dashboard-F2C811)
-![Data](https://img.shields.io/badge/datos-Olist%20CC%20BY--NC--SA%204.0-green)
+![Data](https://img.shields.io/badge/data-Olist%20CC%20BY--NC--SA%204.0-green)
 
-## 🎯 El problema de negocio
+## 🎯 The business problem
 
-Olist es un marketplace brasileño cuya reputación depende de las reseñas de sus clientes. El
-**6,6% de los pedidos llega después de la fecha prometida**. Nadie había cuantificado cuánto daña
-eso la satisfacción, dónde se origina el retraso ni cuánto dinero hay en juego.
+Olist is a Brazilian marketplace whose reputation depends on customer reviews. **6.6% of orders
+arrive after the promised date**. No one had quantified how much that damages satisfaction,
+where the delay originates, or how much money is at stake.
 
-Este proyecto analiza **96.470 pedidos reales** para responderlo.
+This project analyzes **96,470 real orders** to answer that.
 
-**Fuente de datos:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
-— publicado por la propia empresa. Licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+**Data source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+— published by the company itself. License [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-## 📊 Hallazgos clave
+## 📊 Key findings
 
-### 1. Un retraso destruye la satisfacción
+### 1. A delay destroys satisfaction
 
-La calificación cae de **4,29 ⭐ a 2,27 ⭐**, y las reseñas negativas saltan de **9,3% a 62,4%**
-— casi 7 veces más. La relación es dosis-respuesta: cuanto más tarde, peor.
+The rating drops from **4.29 ⭐ to 2.27 ⭐**, and negative reviews jump from **9.3% to 62.4%**
+— almost 7x more. The relationship is dose-response: the later, the worse.
 
-![Impacto del retraso](reports/figuras/01_impacto_retraso.png)
+![Delay impact](reports/figuras/01_impacto_retraso.png)
 
-### 2. El cuello de botella es el transporte, no el pago
+### 2. The bottleneck is shipping, not payment
 
-| Etapa | A tiempo | Con retraso | Factor |
+| Stage | On time | Delayed | Factor |
 |---|---|---|---|
-| Aprobación del pago | 0,3 d | 0,3 d | sin diferencia |
-| Despacho del vendedor | 2,1 d | 5,1 d | 2,4× |
-| **Transporte** | **7,5 d** | **27,4 d** | **3,7×** |
+| Payment approval | 0.3 d | 0.3 d | no difference |
+| Seller dispatch | 2.1 d | 5.1 d | 2.4x |
+| **Shipping** | **7.5 d** | **27.4 d** | **3.7x** |
 
-![Origen del retraso](reports/figuras/03_origen_retraso.png)
+![Delay origin](reports/figuras/03_origen_retraso.png)
 
-### 3. El problema se concentra geográficamente
+### 3. The problem is geographically concentrated
 
-Los peores estados están en el Nordeste (Maranhão 17,4%, Ceará 13,8%), pero la mayor oportunidad
-está en **Río de Janeiro**: 12,1% de retrasos sobre 12.350 pedidos, sin causa geográfica evidente.
+The worst-performing states are in the Northeast (Maranhão 17.4%, Ceará 13.8%), but the biggest
+opportunity is in **Rio de Janeiro**: 12.1% delay rate over 12,350 orders, with no obvious
+geographic cause.
 
-![Estados](reports/figuras/04_estados.png)
+![States](reports/figuras/04_estados.png)
 
-### 4. Cerca de R$ 2 millones asociados a clientes insatisfechos
+### 4. Nearly R$ 2 million tied to dissatisfied customers
 
-El ingreso de pedidos con reseña negativa pasó de R$ 831 mil (13,9% del total) en 2017 a
-**R$ 1,13 millones (15,6%)** en 2018 — el problema se está agravando.
+Revenue from orders with negative reviews went from R$ 831K (13.9% of total) in 2017 to
+**R$ 1.13 million (15.6%)** in 2018 — the problem is worsening.
 
-> 📄 Análisis completo en [`reports/resumen_ejecutivo.md`](reports/resumen_ejecutivo.md) ·
-> Notebook en [`notebooks/analisis_entregas.ipynb`](notebooks/analisis_entregas.ipynb)
+> 📄 Full analysis in [`reports/resumen_ejecutivo.md`](reports/resumen_ejecutivo.md) ·
+> Notebook at [`notebooks/analisis_entregas.ipynb`](notebooks/analisis_entregas.ipynb)
 
-## 💡 Recomendaciones
+## 💡 Recommendations
 
-1. **Auditar la operación logística en Río de Janeiro** — alto volumen y alta tasa de retraso sin
-   causa geográfica: es donde una mejora rinde más.
-2. **Renegociar o diversificar transportistas en el Nordeste**, donde están las peores tasas.
-3. **Incentivar el despacho rápido del vendedor** (se duplica en pedidos tardíos).
-4. **No acortar la promesa de entrega** — la holgura actual es lo que sostiene la satisfacción.
+1. **Audit the logistics operation in Rio de Janeiro** — high volume and a high delay rate with
+   no geographic cause: this is where an improvement pays off the most.
+2. **Renegotiate or diversify carriers in the Northeast**, where the worst rates are.
+3. **Incentivize faster seller dispatch** (it doubles on late orders).
+4. **Don't shorten the delivery promise** — the current buffer is what sustains satisfaction.
 
-## 🧰 Habilidades demostradas
+## 🧰 Skills demonstrated
 
-- **Python:** `pandas` y `numpy` para unir 6 tablas y construir variables derivadas.
-- **SQL:** modelado dimensional (esquema estrella) y 6 consultas de negocio con joins y agregaciones.
-- **Visualización:** `matplotlib` y `seaborn` para gráficos orientados a comunicar hallazgos.
-- **Excel:** dashboard con gráficos nativos.
-- **Power BI:** dataset modelado y guía de dashboard con medidas DAX.
-- **Business Intelligence:** traducción de datos en recomendaciones accionables.
-- **Buenas prácticas:** pipeline reproducible, pruebas automatizadas (`pytest`) y control de
-  versiones con Git/GitHub.
+- **Python:** `pandas` and `numpy` to join 6 tables and build derived variables.
+- **SQL:** dimensional modeling (star schema) and 6 business queries with joins and aggregations.
+- **Visualization:** `matplotlib` and `seaborn` for charts oriented to communicate findings.
+- **Excel:** dashboard with native charts.
+- **Power BI:** modeled dataset and dashboard guide with DAX measures.
+- **Business Intelligence:** translating data into actionable recommendations.
+- **Best practices:** reproducible pipeline, automated tests (`pytest`), and version control
+  with Git/GitHub.
 
-## 🗂️ Estructura del repositorio
+## 🗂️ Repository structure
 
 ```
 olist-ecommerce-customer-analytics/
-├── data/        raw/ (descargados) · processed/ · olist.db
-├── scripts/     01 descarga · 02 preparación · 03 BD · 04 Excel · 05 Power BI
-├── sql/         schema.sql · consultas_negocio.sql (6 preguntas)
+├── data/        raw/ (downloaded) · processed/ · olist.db
+├── scripts/     01 download · 02 preparation · 03 DB · 04 Excel · 05 Power BI
+├── sql/         schema.sql · consultas_negocio.sql (6 questions)
 ├── notebooks/   analisis_entregas.ipynb
 ├── reports/     resumen_ejecutivo.md · figuras/
 ├── excel/       dashboard_olist.xlsx
-├── powerbi/     datos_powerbi.csv · guía del dashboard
-└── tests/       pruebas automatizadas
+├── powerbi/     datos_powerbi.csv · dashboard guide
+└── tests/       automated tests
 ```
 
-## ▶️ Cómo reproducirlo
+## ▶️ How to reproduce it
 
 ```bash
-# 1. Dependencias
+# 1. Dependencies
 pip install -r requirements.txt
 
-# 2. Descargar los datos (requiere credencial propia de Kaggle en ~/.kaggle/kaggle.json)
+# 2. Download the data (requires your own Kaggle credential in ~/.kaggle/kaggle.json)
 python scripts/01_descargar_datos.py
 
 # 3. Pipeline
@@ -104,25 +105,25 @@ python scripts/03_construir_bd.py         # -> data/olist.db
 python scripts/04_generar_excel.py        # -> excel/dashboard_olist.xlsx
 python scripts/05_exportar_powerbi.py     # -> powerbi/datos_powerbi.csv
 
-# 4. Notebook y pruebas
+# 4. Notebook and tests
 jupyter nbconvert --to notebook --execute --inplace notebooks/analisis_entregas.ipynb
 pytest
 ```
 
-## 📝 Nota metodológica
+## 📝 Methodological note
 
-Se analizaron únicamente pedidos con estado `delivered` y fecha de entrega registrada
-(96.470 de 99.441).
+Only orders with `delivered` status and a recorded delivery date were analyzed
+(96,470 of 99,441).
 
-**Por qué no se hizo un análisis RFM / de retención:** solo el **3,1%** de los clientes realiza
-más de una compra en el período. Con esa tasa de recompra, una segmentación RFM o un análisis de
-cohortes produciría conclusiones poco fiables. Se optó por un análisis operativo, que es lo que
-los datos sí sostienen.
+**Why no RFM / retention analysis was done:** only **3.1%** of customers make more than one
+purchase in the period. With that repurchase rate, an RFM segmentation or cohort analysis would
+produce unreliable conclusions. An operational analysis was chosen instead, since that's what
+the data actually supports.
 
-Los datos crudos no se versionan en el repositorio; se reconstruyen con
-`scripts/01_descargar_datos.py`. Ver [`NOTICE`](NOTICE) para la atribución completa.
+Raw data is not versioned in the repository; it's rebuilt with `scripts/01_descargar_datos.py`.
+See [`NOTICE`](NOTICE) for full attribution.
 
-## 👤 Autor
+## 👤 Author
 
 **Anthony Guerrero** — Data Analyst & Business Intelligence
 LinkedIn: <https://www.linkedin.com/in/anthony-guerrero-245ab7188>
